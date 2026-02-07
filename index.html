@@ -1,0 +1,36 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+      <button class="yes-btn" onclick="goYes()">Yes 💕</button>
+      <button class="no-btn" id="noBtn">No 😜</button>
+    </div>
+  </div>
+
+  <!-- NO button popup -->
+<div class="no-popup-overlay" id="noPopup">
+  <div class="no-popup">
+    <p>
+      Before saying no…<br>
+      just know that you are the best thing that ever happened to me ❤️
+    </p>
+    <button class="popup-no-btn" id="popupNoBtn">
+      Okay… fine 😭
+    </button>
+  </div>
+</div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Glass card */
+.card, .celebrate-card {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(15px);
+  padding: 5px 30px 20px 30px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  animation: fadeIn 1.2s ease;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+button {
+  padding: 14px 30px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.yes-btn {
+  background: white;
+  color: #ff4d6d;
+  box-shadow: 0 10px 20px rgba(255,255,255,0.4);
+}
+
+.yes-btn:hover {
+  transform: scale(1.1);
+}
+
+.no-btn {
+  background: rgba(255,255,255,0.6);
+  color: #ff4d6d;
+  position: relative;
+}
+
+/* Popup overlay */
+.no-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 77, 109, 0.25);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 999;
+}
+
+.no-popup-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Popup card */
+.no-popup {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 182, 193, 0.9),
+    rgba(255, 105, 180, 0.85)
+  );
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 30px 28px;
+  max-width: 320px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+  transform: scale(0.8);
+  transition: transform 0.4s ease;
+}
+
+.no-popup-overlay.active .no-popup {
+  transform: scale(1);
+}
+
+.no-popup p {
+  color: white;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+
+/* Popup button */
+.popup-no-btn {
+  background: white;
+  color: #ff4d6d;
+  padding: 12px 26px;
+  border-radius: 25px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.popup-no-btn:hover {
+  transform: scale(1.08);
+}
+
+
+
+/* Celebration */
+.celebrate-body {
+  flex-direction: column;
+}
+
+.dance-gif {
+  width: 300px;
+  margin-top: 20px;
+  border-radius: 20px;
+}
+
+.gif-box {
+  transition: opacity 0.6s ease;
+}
+
+.gif-box.fade {
+  opacity: 0.25; /* adjust: 0.2–0.4 looks best */
+}
+
+/* Letter */
+.letter-section {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.unlock-text {
+  font-size: 16px;
+}
+
+.letter-wrap {
+  position: relative;
+  width: 150px;
+  margin: 20px auto;
+  cursor: pointer;
+}
+
+.letter {
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.letter.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Photos */
+.memory {
+  position: absolute;
+  width: 180px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  transition:
+    left 0.9s ease,
+    top 0.9s ease,
+    transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); /* bounce */
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0) rotate(-5deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(var(--rot, 0deg));
+    opacity: 1;
+  }
+}
+
+/* 📱 Mobile */
+@media (max-width: 480px) {
+  .card, .celebrate-card {
+    width: 90%;
+    padding: 25px;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .dance-gif {
+    width: 160px;
+  }
+  .memory {
+    width: 100px;
+  }
+}
